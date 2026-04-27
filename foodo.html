@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar" id="main-html">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VOODOO PROFESSIONAL MENU</title>
+    <style>
+        :root { --gold: #ff9900; --dark: #000; --green: #25d366; }
+        body { background: #000; color: #fff; font-family: 'Segoe UI', Tahoma, sans-serif; margin: 0; padding: 0; transition: 0.3s; }
+        
+        .hero { 
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1544025162-d76694265947?w=800'); 
+            background-size: cover; background-position: center; height: 160px; 
+            display: flex; flex-direction: column; align-items: center; justify-content: center; 
+            border-bottom: 4px solid var(--gold); position: relative; 
+        }
+        .hero h1 { color: var(--gold); font-size: 38px; font-weight: 900; margin: 0; text-shadow: 3px 3px 15px #000; }
+        .hero p { color: #fff; font-size: 12px; margin: 5px 0; letter-spacing: 2px; font-weight: bold; }
+
+        .lang-btn { position: absolute; top: 15px; left: 15px; background: var(--gold); color: #000; border: none; padding: 10px 15px; border-radius: 8px; font-weight: bold; cursor: pointer; z-index: 10; }
+        
+        .container { padding: 10px; max-width: 600px; margin: auto; padding-bottom: 80px; }
+        .cat-box { background: #111; border-radius: 15px; margin-bottom: 25px; border: 1px solid #222; overflow: hidden; }
+        .cat-title { padding: 15px; color: var(--gold); background: #1a1a1a; text-align: center; font-size: 22px; border-bottom: 2px solid var(--gold); margin: 0; }
+        
+        .item { display: flex; justify-content: space-between; align-items: center; padding: 12px 10px; border-bottom: 1px solid #222; }
+        .item span { font-weight: 600; font-size: 15px; max-width: 60%; }
+
+        .price-group { display: flex; gap: 8px; align-items: center; }
+        .price-card { background: #1a1a1a; padding: 6px 10px; border-radius: 8px; border: 1px solid #333; text-align: center; min-width: 60px; }
+        .p-lbl { font-size: 9px; color: #888; display: block; margin-bottom: 2px; }
+        .p-val { color: #00ff00; font-weight: bold; font-size: 14px; }
+        
+        .btn-ws { background: var(--green); color: #fff; text-decoration: none; padding: 8px 12px; border-radius: 8px; font-size: 12px; font-weight: bold; box-shadow: 0 4px 10px rgba(0,0,0,0.3); }
+    </style>
+</head>
+<body>
+
+<div class="hero">
+    <button class="lang-btn" onclick="toggleLanguage()">English</button>
+    <h1>VOODOO</h1>
+    <p>PROFESSIONAL MENU</p>
+</div>
+
+<div class="container" id="menu-content"></div>
+
+<script>
+    const WHATSAPP_NUMBER = '+201023212404'; 
+    let currentLang = 'ar';
+
+    const menuData = [
+        { 
+            cat_ar: "سندوتشات شاورما", cat_en: "Shawarma Sandwiches",
+            items: [
+                {n_ar: "شاورما فراخ", n_en: "Chicken Shawarma", p1: 70, p2: 75},
+                {n_ar: "شاورما فراخ مع بطاطس", n_en: "Shawarma with Fries", p1: 75, p2: 80},
+                {n_ar: "شاورما فراخ مع موتزاريلا", n_en: "Shawarma with Mozzarella", p1: 80, p2: 85},
+                {n_ar: "شاورما عيش كيزر", n_en: "Shawarma Kaiser", p1: 50},
+                {n_ar: "شاورما عيش شامي", n_en: "Shawarma Shami", p1: 50}
+            ]
+        },
+        { 
+            cat_ar: "سندوتشات سوري شرقي", cat_en: "Syrian Oriental Sandwiches",
+            items: [
+                {n_ar: "سندوتش بطاطس", n_en: "Fries Sandwich", p1: 30, p2: 35},
+                {n_ar: "سندوتش بطاطس رومي", n_en: "Fries Rumi", p1: 40, p2: 35},
+                {n_ar: "سندوتش بطاطس موتزاريلا", n_en: "Fries Mozzarella", p1: 40, p2: 45},
+                {n_ar: "سندوتش بطاطس كبير", n_en: "Fries Keer", p1: 40, p2: 45},
+                {n_ar: "سندوتش بطاطس شيدر", n_en: "Fries Cheddar", p1: 40, p2: 45},
+                {n_ar: "سندوتش بطاطس مع فلافل", n_en: "Fries with Falafel", p1: 35, p2: 40},
+                {n_ar: "فلافل", n_en: "Falafel", p1: 30, p2: 35},
+                {n_ar: "كبيبة سوري", n_en: "Syrian Kebbeh", p1: 40, p2: 45},
+                {n_ar: "كفتة مع بطاطس", n_en: "Kofta with Fries", p1: 50, p2: 60}
+            ]
+        },
+        { 
+            cat_ar: "سندوتشات سوري غربي", cat_en: "Syrian Western Sandwiches",
+            items: [
+                {n_ar: "سندوتش هوت دوج", n_en: "Hot Dog", p1: 40, p2: 50},
+                {n_ar: "سندوتش بانية اطياب", n_en: "Atyab Pane", p1: 40, p2: 50},
+                {n_ar: "سندوتش كرسبي", n_en: "Crispy", p1: 75, p2: 75},
+                {n_ar: "سندوتش اسكالوب", n_en: "Escalope", p1: 75, p2: 75},
+                {n_ar: "سندوتش كرانشي", n_en: "Crunchy", p1: 75, p2: 80},
+                {n_ar: "سندوتش فاهيتا", n_en: "Fahita", p1: 75, p2: 80},
+                {n_ar: "سندوتش مكسيكانو", n_en: "Mexicano", p1: 80, p2: 90},
+                {n_ar: "سندوتش زنجر", n_en: "Zinger", p1: 80, p2: 90},
+                {n_ar: "سندوتش برجر فراخ", n_en: "Chicken burger", p1: 60},
+                {n_ar: "برجر لحمة", n_en: "Beef Burger", p1: 60},
+                {n_ar: "برجر بيض", n_en: "Egg Burger", p1: 70},
+                {n_ar: "سندوتش برجر جبنه", n_en: "Cheese burger", p1: 70},
+                {n_ar: "سندوتش برجر مكس", n_en: "Mixed Burger", p1: 80},
+                {n_ar: "سندوتش برجر مكس لحمه و فراخ", n_en: "Mixed beef/chicken", p1: 100},
+                {n_ar: "حواوشي صغير", n_en: "Small Hawawshi", p1: 30},
+                {n_ar: "حواوشي كبير", n_en: "Large Hawawshi", p1: 50}
+            ]
+        },
+        { 
+            cat_ar: "قسم الكريبات", cat_en: "Crepes Section",
+            items: [
+                {n_ar: "كريب بطاطس", n_en: "Fries Crepe", p1: 50},
+                {n_ar: "كريب كرسبي", n_en: "Crispy Crepe", p1: 90},
+                {n_ar: "كريب شاورما", n_en: "Shawarma Crepe", p1: 100},
+                {n_ar: "كريب بانيه اطياب", n_en: "Assorted Pane Crepe", p1: 60},
+                {n_ar: "كريب زنجر", n_en: "Zinger Crepe", p1: 100},
+                {n_ar: "كريب برجر", n_en: "Burger Crepe", p1: 80}
+            ]
+        },
+        { 
+            cat_ar: "المقبلات", cat_en: "Appetizers",
+            items: [
+                {n_ar: "قرص فلافل", n_en: "Falafel Piece", p1: 2}, {n_ar: "قرص كبيبة", n_en: "Kebbeh Piece", p1: 15},
+                {n_ar: "سلطة خضراء", n_en: "Green Salad", p1: 20}, {n_ar: "فتوش", n_en: "Fattoush", p1: 30},
+                {n_ar: "ثومية حار او عادي", n_en: "Toumeya", p1: 10}, {n_ar: "مخلل", n_en: "Pickles", p1: 10},
+                {n_ar: "طبق أرز بسمتي", n_en: "Basmati Rice", p1: 25}, {n_ar: "طبق بطاطس", n_en: "Fries Plate", p1: 25}
+            ]
+        },
+        { 
+            cat_ar: "اصناف بالكيلو", cat_en: "By KG",
+            items: [
+                {n_ar: "كيلو ثومية", n_en: "KG Toumeya", p1: 100},
+                {n_ar: "كيلو مخلل سوري مشكل", n_en: "KG Syrian pickles", p1: 50},
+                {n_ar: "كيلو خيار شرايح", n_en: "KG Sliced ​​cucumber", p1: 60},
+                {n_ar: "كيلو لفت شرايح", n_en: "KG Sliced ​​turnips", p1: 50},
+                {n_ar: "ربطة عيش لبناني", n_en: "Lebanese Bread Pack", p1: 20},
+                {n_ar: "ربطة عيش سوري", n_en: "Syrian Bread Pack", p1: 100}
+            ]
+        },
+        { 
+            cat_ar: "البروستد", cat_en: "Broasted",
+            items: [
+                {n_ar: "وجبة ربع ورك 2 قطعة", n_en: "2 Pcs Quarter", p1: 100},
+                {n_ar: "وجبة صدر بروستد 3 قطعة", n_en: "3 Pcs Breast", p1: 120},
+                {n_ar: "نصف فرخة 5 قطع", n_en: "Half Chicken (5 Pcs)", p1: 200},
+                {n_ar: "فرخة كاملة 10 قطع", n_en: "Full Chicken (10 Pcs)", p1: 380}
+            ]
+        },
+        {    
+            cat_ar: "وجبات شاورما", cat_en: "Shawarma Meals",
+            items: [
+                {n_ar: "شاورما عربي سنجل", n_en: "Single Arabi", p1: 90},
+                {n_ar: "شاورما عربي دبل فراخ", n_en: "Double Arabi", p1: 170},
+                {n_ar: "فتة شاورما كبيرة", n_en: "Large Fatta", p1: 130},
+                {n_ar: "ربع كيلو شاورما", n_en: "1/4 KG Shawarma", p1: 150}
+            ]
+        },
+        {   
+            cat_ar: "وجبات غربي", cat_en: "Grrabbi meals",
+            items: [
+                {n_ar: "وجبه 2 قطع كريسبي", n_en: "2-piece crispy meal", p1: 90},
+                {n_ar: "فته كريسبي", n_en: "Crispy fatta", p1: 90},
+                {n_ar: "وجبه 3 قطع كريسبي", n_en: "3-piece crispy meal", p1: 120},
+                {n_ar: "وجبه 3 قطع سبايسي", n_en: "3-piece crispy meal", p1:120},
+                {n_ar: "وجبه 3 قطع سكالوب", n_en: "3-piece crispy meal", p1: 120},
+                {n_ar: "وجبه 3 قطع زنجر مع موتزريلا", n_en: "3-piece Zinger meal with mozzarella", p1: 120},
+                {n_ar: "وجبه 2 سيخ شيش", n_en: "Meal 2 Shish", p1: 120},
+                {n_ar: "وجبه فاهيتا", n_en: "Fajita meal", p1: 120},
+                {n_ar: "وجبه مكسيكانو", n_en: "Mexicano meal", p1: 140}
+            ]
+        }
+    ];
+
+    const translations = {
+        ar: { order: "طلب", saj: "سوري", price: "سعر", french: "فرنساوي" },
+        en: { order: "Order", saj: "Syrian", price: "Price", french: "French" }
+    };
+
+    function toggleLanguage() {
+        currentLang = currentLang === 'ar' ? 'en' : 'ar';
+        document.getElementById('main-html').dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+        document.querySelector('.lang-btn').innerText = currentLang === 'ar' ? 'English' : 'عربي';
+        render();
+    }
+
+    function render() {
+        let html = '';
+        const t = translations[currentLang];
+        menuData.forEach(s => {
+            const catName = currentLang === 'ar' ? s.cat_ar : s.cat_en;
+            html += `<div class="cat-box"><h2 class="cat-title">🔥 ${catName}</h2>`;
+            s.items.forEach(i => {
+                const itemName = currentLang === 'ar' ? i.n_ar : i.n_en;
+                const link = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(itemName)}`;
+                const p2h = i.p2 ? `<div class="price-card"><span class="p-lbl">${t.french}</span><span class="p-val">${i.p2}</span></div>` : '';
+                html += `
+                <div class="item">
+                    <span>${itemName}</span>
+                    <div class="price-group">
+                        <a href="${link}" class="btn-ws">${t.order}</a>
+                        <div class="price-card"><span class="p-lbl">${i.p2 ? t.saj : t.price}</span><span class="p-val">${i.p1}</span></div>
+                        ${p2h}
+                    </div>
+                </div>`;
+            });
+            html += `</div>`;
+        });
+        document.getElementById('menu-content').innerHTML = html;
+    }
+    render();
+</script>
+</body>
+</html>
